@@ -1,1 +1,3 @@
 # No external dependencies needed - uses only Python standard library (os, json, sys)
+# openpyxl is optional, needed only for XLSX export
+# pip install openpyxl

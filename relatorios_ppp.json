@@ -1,5 +1,5 @@
 {
-  "total_relatorios": 8,
+  "total_relatorios": 12,
   "relatorios": [
     {
       "processado_em": "2026/06/17 11:58:17",
@@ -134,6 +134,72 @@
       "arquivo": "BASERN186.obs.pdf"
     },
     {
+      "processado_em": "2026/06/19 14:21:35",
+      "arquivo_rinex": "RN103.obs",
+      "marco": "0000",
+      "inicio": "2026/06/18 14:12:22,00",
+      "fim": "2026/06/18 15:14:03,00",
+      "modo_operacao": "ESTATICO",
+      "modelo_antena": "NÃO DISPONÍVEL",
+      "altura_antena_m": "1.802",
+      "intervalo_processamento_s": "1.00",
+      "frequencia_processada": "L3",
+      "observacao_processada": "CODIGO&FASE",
+      "orbitas": "RÁPIDA",
+      "datum": "SIRGAS2000, época 2000.4",
+      "coordenadas": {
+        "latitude": "-15°42'10,0795\"",
+        "longitude": "-52°47'00,0937\"",
+        "altitude_geometrica_m": 393.43,
+        "utm_n_m": 8263133.646,
+        "utm_e_m": 308889.576,
+        "mc": -51
+      },
+      "sigma_95p": {
+        "planimetrico_lat_m": 0.006,
+        "planimetrico_lon_m": 0.014,
+        "altimetrico_m": 0.012
+      },
+      "modelo_geoidal": "hgeoHNOR_IMBITUBA",
+      "fator_conversao_altimetrico_m": -5.11,
+      "incerteza_altimetrica_m": 0.09,
+      "altitude_normal_m": 398.54,
+      "arquivo": "RN103.obs.pdf"
+    },
+    {
+      "processado_em": "2026/06/19 14:22:30",
+      "arquivo_rinex": "RN108.obs",
+      "marco": "0000",
+      "inicio": "2026/06/18 12:09:39,00",
+      "fim": "2026/06/18 13:52:59,00",
+      "modo_operacao": "ESTATICO",
+      "modelo_antena": "NÃO DISPONÍVEL",
+      "altura_antena_m": "1.802",
+      "intervalo_processamento_s": "1.00",
+      "frequencia_processada": "L3",
+      "observacao_processada": "CODIGO&FASE",
+      "orbitas": "RÁPIDA",
+      "datum": "SIRGAS2000, época 2000.4",
+      "coordenadas": {
+        "latitude": "-15°41'32,5231\"",
+        "longitude": "-52°48'08,2244\"",
+        "altitude_geometrica_m": 402.87,
+        "utm_n_m": 8264270.886,
+        "utm_e_m": 306851.092,
+        "mc": -51
+      },
+      "sigma_95p": {
+        "planimetrico_lat_m": 0.002,
+        "planimetrico_lon_m": 0.006,
+        "altimetrico_m": 0.008
+      },
+      "modelo_geoidal": "hgeoHNOR_IMBITUBA",
+      "fator_conversao_altimetrico_m": -5.1,
+      "incerteza_altimetrica_m": 0.09,
+      "altitude_normal_m": 407.97,
+      "arquivo": "RN108.obs.pdf"
+    },
+    {
       "processado_em": "2026/06/18 17:18:20",
       "arquivo_rinex": "RN118.obs",
       "marco": "0000",
@@ -264,6 +330,72 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 512.39,
       "arquivo": "RN149.obs.pdf"
+    },
+    {
+      "processado_em": "2026/06/19 14:18:30",
+      "arquivo_rinex": "RN86.obs",
+      "marco": "0000",
+      "inicio": "2026/06/18 18:45:22,00",
+      "fim": "2026/06/18 20:35:27,00",
+      "modo_operacao": "ESTATICO",
+      "modelo_antena": "NÃO DISPONÍVEL",
+      "altura_antena_m": "1.802",
+      "intervalo_processamento_s": "1.00",
+      "frequencia_processada": "L3",
+      "observacao_processada": "CODIGO&FASE",
+      "orbitas": "RÁPIDA",
+      "datum": "SIRGAS2000, época 2000.4",
+      "coordenadas": {
+        "latitude": "-15°41'33,6197\"",
+        "longitude": "-52°41'34,3716\"",
+        "altitude_geometrica_m": 468.53,
+        "utm_n_m": 8264333.96,
+        "utm_e_m": 318579.051,
+        "mc": -51
+      },
+      "sigma_95p": {
+        "planimetrico_lat_m": 0.012,
+        "planimetrico_lon_m": 0.034,
+        "altimetrico_m": 0.037
+      },
+      "modelo_geoidal": "hgeoHNOR_IMBITUBA",
+      "fator_conversao_altimetrico_m": -5.08,
+      "incerteza_altimetrica_m": 0.09,
+      "altitude_normal_m": 473.61,
+      "arquivo": "RN86.obs.pdf"
+    },
+    {
+      "processado_em": "2026/06/19 14:19:36",
+      "arquivo_rinex": "RN95.obs",
+      "marco": "0000",
+      "inicio": "2026/06/18 16:01:43,00",
+      "fim": "2026/06/18 18:15:16,00",
+      "modo_operacao": "ESTATICO",
+      "modelo_antena": "NÃO DISPONÍVEL",
+      "altura_antena_m": "1.802",
+      "intervalo_processamento_s": "1.00",
+      "frequencia_processada": "L3",
+      "observacao_processada": "CODIGO&FASE",
+      "orbitas": "RÁPIDA",
+      "datum": "SIRGAS2000, época 2000.4",
+      "coordenadas": {
+        "latitude": "-15°42'20,2094\"",
+        "longitude": "-52°43'45,2877\"",
+        "altitude_geometrica_m": 344.38,
+        "utm_n_m": 8262870.417,
+        "utm_e_m": 314692.553,
+        "mc": -51
+      },
+      "sigma_95p": {
+        "planimetrico_lat_m": 0.002,
+        "planimetrico_lon_m": 0.006,
+        "altimetrico_m": 0.011
+      },
+      "modelo_geoidal": "hgeoHNOR_IMBITUBA",
+      "fator_conversao_altimetrico_m": -5.1,
+      "incerteza_altimetrica_m": 0.09,
+      "altitude_normal_m": 349.48,
+      "arquivo": "RN95.obs.pdf"
     }
   ]
 }

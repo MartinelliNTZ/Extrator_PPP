@@ -3,6 +3,7 @@ import json
 import sys
 try:
     from openpyxl import Workbook
+    from openpyxl.styles import Font
     OPENPYXL_AVAILABLE = True
 except ImportError:
     OPENPYXL_AVAILABLE = False
@@ -88,6 +89,9 @@ def parse_obs_txt(filepath):
             data["coordenadas"] = data.get("coordenadas", {})
             data["coordenadas"]["utm_e_m"] = float(value.replace(' m', '').replace(',', '.'))
         elif key == 'MC':
+            data["coordenadas"] = data.get("coordenadas", {})
+            data["coordenadas"]["mc"] = int(value)
+        elif key == 'MODELO':
             data["modelo_geoidal"] = value
         elif key == 'FATCOR':
             data["fator_conversao_altimetrico_m"] = float(value.replace(' m', '').replace(',', '.'))
@@ -106,6 +110,77 @@ def find_all_txt_files(base_dir="."):
             if f.lower().endswith('.obs.txt'):
                 txt_files.append(os.path.join(root, f))
     return sorted(txt_files)
+
+def generate_xlsx(reports, output_path):
+    """Generate an XLSX spreadsheet from the reports data."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Relatórios PPP"
+    
+    headers = [
+        "Arquivo", "Marco", "Processado em", "Início", "Fim",
+        "Modo de Operação", "Modelo Antena", "Altura Antena (m)",
+        "Intervalo (s)", "Frequência", "Observação", "Órbitas", "Datum",
+        "Latitude", "Longitude", "Altitude Geométrica (m)",
+        "UTM N (m)", "UTM E (m)", "MC",
+        "Sigma Lat (m)", "Sigma Lon (m)", "Sigma Alt (m)",
+        "Modelo Geoidal", "Fator Conversão (m)", "Incerteza (m)",
+        "Altitude Normal (m)"
+    ]
+    
+    ws.append(headers)
+    
+    bold_font = Font(bold=True)
+    for cell in ws[1]:
+        cell.font = bold_font
+    
+    for report in reports:
+        coord = report.get("coordenadas", {})
+        sigma = report.get("sigma_95p", {})
+        
+        row = [
+            report.get("arquivo", ""),
+            report.get("marco", ""),
+            report.get("processado_em", ""),
+            report.get("inicio", ""),
+            report.get("fim", ""),
+            report.get("modo_operacao", ""),
+            report.get("modelo_antena", ""),
+            report.get("altura_antena_m", ""),
+            report.get("intervalo_processamento_s", ""),
+            report.get("frequencia_processada", ""),
+            report.get("observacao_processada", ""),
+            report.get("orbitas", ""),
+            report.get("datum", ""),
+            coord.get("latitude", ""),
+            coord.get("longitude", ""),
+            coord.get("altitude_geometrica_m", ""),
+            coord.get("utm_n_m", ""),
+            coord.get("utm_e_m", ""),
+            coord.get("mc", ""),
+            sigma.get("planimetrico_lat_m", ""),
+            sigma.get("planimetrico_lon_m", ""),
+            sigma.get("altimetrico_m", ""),
+            report.get("modelo_geoidal", ""),
+            report.get("fator_conversao_altimetrico_m", ""),
+            report.get("incerteza_altimetrica_m", ""),
+            report.get("altitude_normal_m", "")
+        ]
+        ws.append(row)
+    
+    for col in ws.columns:
+        max_length = 0
+        col_letter = col[0].column_letter
+        for cell in col:
+            try:
+                if cell.value:
+                    max_length = max(max_length, len(str(cell.value)))
+            except:
+                pass
+        ws.column_dimensions[col_letter].width = min(max_length + 2, 40)
+    
+    wb.save(output_path)
+    print(f"✅ XLSX gerado com sucesso: {output_path}")
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -128,17 +203,26 @@ def main():
         except Exception as e:
             print(f"  [ERRO] Falha ao processar {rel_name}: {e}", file=sys.stderr)
     
-    # Generate output JSON
+    # Generate JSON
     output = {
         "total_relatorios": len(all_reports),
         "relatorios": all_reports
     }
     
-    output_path = os.path.join(base_dir, "relatorios_ppp.json")
-    with open(output_path, 'w', encoding='utf-8') as f:
+    json_path = os.path.join(base_dir, "relatorios_ppp.json")
+    with open(json_path, 'w', encoding='utf-8') as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     
-    print(f"\n✅ JSON gerado com sucesso: {output_path}")
+    print(f"\n✅ JSON gerado com sucesso: {json_path}")
+    
+    # Generate XLSX
+    if OPENPYXL_AVAILABLE:
+        xlsx_path = os.path.join(base_dir, "relatorios_ppp.xlsx")
+        generate_xlsx(all_reports, xlsx_path)
+    else:
+        print("  ⚠ openpyxl não instalado. XLSX não foi gerado.")
+        print("    Instale com: pip install openpyxl")
+    
     print(f"📊 Total de relatórios processados: {len(all_reports)}")
 
 if __name__ == "__main__":

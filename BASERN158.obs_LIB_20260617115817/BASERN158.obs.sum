@@ -1,0 +1,274 @@
+-------------------------------------------------------------------------------
+GPS Posicionamento por Ponto Preciso (IBGE-PPP ver.        1.05/11216/2016-04-21)      
+Inst. Bras. de Geografia e Estatistica/Coordenacao de Geodesia - IBGE/CGED            
+Av. Republica do Chile 500, Rio de Janeiro - RJ, Brasil                    
+Fone: 0800-7218181 - Contato: https://www.ibge.gov.br/atendimento.html                                      
+Este serviço de posicionamento faz uso do aplicativo de processamento CSRS-PPP 
+desenvolvido pelo Geodetic Survey Division of Natural Resources of Canada (NRCan).                                             
+-------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ SECAO 1. Sumario dos Arquivos                 
+ -------------------------------------------------------------------------------
+ Conteudo                     Arquivos de Entrada 
+ Observacoes                  BASERN158.obs                                         
+ Opcoes de Processamento      sirg_est_1dia_l2.cmd                                  
+ Orbitas dos satelites        emu24233_00.sp3                                       
+ Relogio do satelite          emu24233_00.clk                                       
+                          Arquivos de Saida   
+ Relatorio do Processamento   BASERN158.sum                                         
+ Parametros estimados         BASERN158.pos                                         
+ Arquivo Google Earth         BASERN158.kml                                         
+ Resumo do Processamento      BASERN158.pdf                                         
+ Arquivo LEIAME.txt           BASERN158_LEIAME.txt                                         
+                          Arquivos Internos   
+ Parametros do filtro         gpsppp.flt                                            
+ Desvio do satelite           gpsppp.svb_gnss_yrly                                  
+ Desvio da Antena             gpsppp.pcv                                            
+ Carga Oceanica               gpsppp.olc                                            
+ Transformacao de Coordenada  gpsppp.trf                                            
+ Orientacao do Polo           gpsppp.erp                                            
+     Ref. data  :   61207.500
+     Polo X     :     -31.307       0.583 mas, mas/d
+     Polo Y     :      59.144      -0.672 mas, mas/d
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+SECAO 2. Sumario dos parametros de processamento                 
+ -------------------------------------------------------------------------------
+
+ 2.1 Parametros de filtragem das observacoes                 
+     Multicaminho:       150.0
+     Time Gap    :       300.0
+     Narrowlane  :         8.1 Satel. adaptive
+     Widelane    :       130.0 Satel. adaptive
+     P3 filtrado :          NO
+     Codigo L1   :       P1|C1
+     Codigo L2   :       P2|C2
+     P1-C1 bias  :    APLICADO
+     P2-C2 bias  :    APLICADO
+
+ 2.2 Variacao do Centro de Fase da Antena do Satelite (CFA) - mm   para 2026-06-16
+     Centro de Massa -> CFA [Coordenadas X,Y,Z com origem no centro de massa do satelite]                    
+     GPS IIA  [ 279,   0,1023]
+     PRNs  21
+     vCLK  01
+     GPS IIR  [   0,   0,   0]
+     PRNs  02 16 19 22
+     vCLK  10 11 14 13
+     GPS IIRM [   0,   0,   0]
+     PRNs  05 07 12 15 17 29 31
+     vCLK  18 12 12 12 16 12 11
+     GPS IIF  [ 394,   0,1093]
+     PRNs  03 06 08 09 10 24 25 26 27 30 32
+     vCLK  01 01 01 01 01 01 01 01 01 01 01
+     GLN M    [-545,   0,2400]
+     PRNs  01 02 03 04 05 07 08 10 12 13 14 15 16 17 18 21 23 24
+     vCLK  00 10 01 00 18 12 01 01 12 00 00 12 11 16 00 01 00 01
+     GLN K    [   0,   0,2100]
+     PRNs  06 09 11 19 20 22
+     vCLK  01 01 00 14 00 13
+     UNALLOCATED
+     PRNs  01 04 11 13 14 18 20 23 28
+
+ 2.3 Variacao do Centro de fase da Antena do Receptor (CFA) - mm             NAO DISPONIVEL       
+
+ 2.4 Parametros de transformacao entre sistemas de referencia               
+     ITRF (IGc20)->SIRGAS2000  NA EPOCA: 2026.5
+     Translacoes (Tx,Ty,Tz), Rotacoes (Rx,Ry,Rz), Escala (S)   
+
+        Tx       Ty       Tz      S        Rx       Ry      Rz
+       (cm)     (cm)     (cm)    (ppb)    (mas)    (mas)   (mas)
+     -0.540   -0.170   -0.710    0.750    0.000    0.000    0.000
+
+        dTx      dTy      dTz     dS       dRx      dRy     dRz
+       (cm/y)   (cm/y)   (cm/y)  (ppb/y)  (mas/y)  (mas/y) (mas/y)
+      0.000    0.000    0.000    0.000    0.000    0.000    0.000
+
+ 2.5 Coeficientes de carga oceanica                           NAO ENCONTRADO
+
+ 2.6 Dados meteorologicos de superficie                        
+
+     Temperatura      (C):  24.55  (Modelo GPT2    )
+     Pressao         (Mb): 951.94  (Modelo GPT2    )
+     Humidade Relativa(%):  50.88  (Modelo GPT2    )
+
+
+ 2.7 Modelo Troposferico                                
+
+     Atraso Hidrostatico : GPT2           
+     Atraso Umido        : GPT2 init      
+     Funcao de Mapeamento: GPT2           
+
+
+
+ -------------------------------------------------------------------------------
+ SECAO 3. Resumo do Processamento 
+ -------------------------------------------------------------------------------
+ 3.1 Opcoes de processamento
+     Modo de Operacao do Usuario              :   ESTATICO                   
+     Observacao processada                    :   CODIGO&FASE               
+     Frequencia observada                     :   L3                       
+     Orbitas dos satelites                    :   PRECISA                  
+     Intervalo de dados do Satelite           :   CLK-RINEX                
+     Modelo de Ionosfera                      :   L1&L2            Default 
+     Coordenadas do marco                     :   ESTIMADAS                
+     Atraso Troposferico no Zenite       (ATZ):   ESTIMADAS+GRADIENTS      
+     Interpolacao do relogio                  :   SIM                      
+     Parametro de suavizacao                  :   NAO                       
+     Sistema de Referencia                    :   SIRGAS2000              
+     Sistema de Coordenada                    :   ELIPSOIDAL              
+     Intervalo de relogio do satelite      (s):           30
+     Desvio Padrao da pseudodistancia      (m):        5.000
+     Desvio Padrao da portadora            (m):        0.010
+     Code misc. test limit                 (m):       45.000
+     Phase misc. test limit                (m):        0.090
+     Caminho aleatorio do ATZ          (mm/hr):        5.000
+     Tropo. Grad. rndm-walk            (mm/hr):        0.100
+     Distancia Marco->ARP                  (m):        1.802
+     Angulo de Elevacao                (graus):       10.000
+
+ 3.2 Sessao Observada
+
+     Nome do Marco                     :   0000                                    
+     Inicio                            :   2026/06/16 19:09:41.00
+     Fim                               :   2026/06/16 20:42:10.00
+     Intervalo de observacao      (seg):    1.00
+     Intervalo no processamento   (seg):    1.00
+     Numero de epocas processadas      :     5549
+     Numero de epocas rejeitadas       :        2
+     Numero de satelites processados   :       18
+     Numero de observacoes processadas :    36545  GPS    
+     Numero de observacoes rejeitadas  :     4116  GPS    
+     Numero de observacoes ponderadas  :        0  GPS    
+     Residuos da pseudodistancia    (m):     0.96  GPS    
+     Residuos da fase da portadora (cm):     0.81  GPS    
+     Numero de observacoes processadas :    25451  GLONASS
+     Numero de observacoes rejeitadas  :     9621  GLONASS
+     Numero de observacoes ponderadas  :        0  GLONASS
+     Residuos da pseudodistancia    (m):     2.07  GLONASS
+     Residuos da fase da portadora (cm):     0.96  GLONASS
+
+ 3.3 Coordenadas Estimadas na Data do Levantamento
+
+ Aviso: As coordenadas do arquivo RINEX foram atualizadas com solucao inicial de codigo.
+
+ CARTESIANA          SIRGAS2000       ITRF (IGc20)  Sigma(m)    SIR-ITR(m)
+         X (m)       3705860.1280     3705860.1306     0.0191    -0.0026
+         Y (m)      -4903349.2112    -4903349.2058     0.0184    -0.0054
+         Z (m)      -1700573.6934    -1700573.6850     0.0083    -0.0084
+
+ DESVIO PADRAO/CORRELACOES
+                         X(m)     Y(m)     Z(m)
+          X(m)         0.0191  -0.2989  -0.4356
+          Y(m)                  0.0184   0.7472
+          Z(m)                           0.0083
+
+ ELIPSOIDAL    
+ Latitude  (gms)   -15 33 54.6209   -15 33 54.6207     0.0053    -0.0073
+ Longitude (gms)   -52 55 07.2845   -52 55 07.2843     0.0159    -0.0053
+ Alt. Geo. (m)           551.9137         551.9089     0.0221     0.0049
+
+ DESVIO PADRAO/CORRELACOES
+                       Lat(m)   Lon(m)     H(m)
+        Lat(m)         0.0053   0.2886  -0.1336
+        Lon(m)                  0.0159   0.1004
+          H(m)                           0.0221
+
+ 3.4 Diferenca de Coordenadas SIRGAS2000
+
+ CARTESIANA          ESTIMADA         A-PRIORI    Diferenca(m)    EMQ(m)
+         X (m)       3705860.1280     3705861.8484    -1.7204     1.6636
+         Y (m)      -4903349.2112    -4903349.4328     0.2216     0.3174
+         Z (m)      -1700573.6934    -1700573.9679     0.2745     0.2666
+
+ ELIPSOIDAL    
+ Latitude  (gms)   -15 33 54.6209   -15 33 54.6190    -0.0613     0.1291
+ Longitude (gms)   -52 55 07.2845   -52 55 07.2429    -1.2388     1.1676
+ Alt. Geo. (m)           551.9137         553.1569    -1.2432     1.2487
+
+ 3.5 Estimativa do relogio do receptor                                
+
+     Epoca de Referencia               :   2026/06/16 00:00:00.00
+
+     Constelacao de Referencia         :   GPS            
+     Fase do relogio     (ns)          :       -44.30         0.14
+     Deriva da fase      (ns/dia)      :       422.24         3.83
+     EMQ                 (ns)          :         5.28       5533
+
+     Constelacao de Referencia         :   GLONASS        
+     Fase do relogio     (ns)          :      -111.70         0.18
+     Deriva da fase      (ns/dia)      :       514.94         4.75
+     EMQ                 (ns)          :         6.56       5533
+
+     Constelacao de Referencia         :   GLONASS-GPS    
+     Fase do relogio     (ns)          :       -67.40         0.05
+     Deriva da fase      (ns/dia)      :        92.70         1.23
+     EMQ                 (ns)          :         1.70       5533
+
+
+ 3.6 Tabela de Observacoes Rejeitadas
+
+                                                             CODIGO        FASE
+PRN  AC #ARC  #OBS            #REJ                      MED   EMQ    MED   EMQ 
+                    TRK  SLP  REL  EFE  IGP  RES  ELV   (m)   (m)    (cm)  (cm)
+                                   TIM  NRL  WDL  DCM
+ G 5  16  1   5216  157    0  177    0    0    0    0   0.30  1.08   0.02  0.8
+                                     0    1   47    0                         
+ G 6   8  1   1789   76    0    0    0    0    0  777  -0.29  1.15   0.08  0.6
+                                     0    1   30    0                         
+ G12   8  1   5495   55    0    0    0    0    0    0   0.55  0.69   0.01  0.8
+                                     0    0    9    0                         
+ G15  32  1   2135   22    0    0    0    0    0 2562   0.78  1.02  -0.08  0.6
+                                     0    2    4    0                         
+ G21  16  1   5539   11    0    0    0    0    0    0   0.44  1.35   0.04  0.7
+                                     0    0    7    0                         
+ G24   8  1   5480   70    0    0    0    0    0    0  -0.01  0.77  -0.05  1.0
+                                     0    0   15    0                         
+ G25  16  1   5425  125    0    0    0    0    0    0  -0.23  0.88  -0.01  0.7
+                                     0    0   30    0                         
+ G29  32  1   5466   84    0    0    0    0    0    0   0.83  0.70   0.03  0.7
+                                     0    0   22    0                         
+ R 7 256  1      0    0    0    0    0    0    0  386   0.00  0.00   0.00  0.0
+                                     0    0    0    0                         
+ R 8 128  1      0    0    0    0    0    0    0 1136   0.00  0.00   0.00  0.0
+                                     0    0    0    0                         
+ R 9   8  1   5548    2    0    0    0    0    0    0  -0.27  1.30   0.09  0.9
+                                     0    0    1    0                         
+ R10   0  1      0 5550    0    0    0    0    0    0   0.00  0.00   0.00  0.0
+                                     0    0    0    0                         
+ R11  16  1   4303    1    0    0    0    0    0  920   0.18  1.22   0.16  1.2
+                                     0    1    1    0                         
+ R16 128  1      0    0    1    0    0    0    0  230   0.00  0.00   0.00  0.0
+                                     1    0    0    0                         
+ R19   8  1    225    0    1    0    0    0   15  680  -2.21  0.74  -0.06  1.8
+                                     1    0    0    0                         
+ R20   8  1   5548    2    0    0    0    0    0    0   0.67  2.28  -0.26  0.8
+                                     0    0    0    0                         
+ R21   8  1   5548    2    0    0    0    0    0    0  -1.68  2.48   0.00  0.7
+                                     0    0    1    0                         
+ R22  16  1   4279    1    0    0    0    0    0  694   0.49  2.63  -0.05  0.8
+                                     0    1    1    0                         
+
+ 3.7 Lista de observacoes discrepantes
+
+                               CODIGO               FASE
+                            RES       MAX       RES       MAX DIR
+PRN   HH:MM:SS.SSS          (m)       (m)      (cm)      (cm)
+ 51   19:09:55.000        -0.18     10.00     -5.31      4.47  1              
+ 51   19:10:11.000        -0.57     10.00      5.06      4.47  1              
+ 51   19:10:25.000        -0.46     10.00     -4.67      4.47  1              
+ 51   19:10:41.000        -0.29     10.00      4.57      4.47  1              
+ 51   19:10:56.000        -0.48     10.00     -4.94      4.47  1              
+ 51   19:11:12.000        -0.50     10.00      4.88      4.47  1              
+ 51   19:11:27.000        -0.42     10.00     -5.08      4.47  1              
+ 51   19:11:41.000        -0.23     10.00      4.63      4.47  1              
+ 51   19:11:56.000        -0.31     10.00     -4.52      4.47  1              
+ 51   19:12:13.000        -0.49     10.00      5.24      4.47  1              
+ 51   19:12:28.000        -0.54     10.00     -4.52      4.47  1              
+ 51   19:12:44.000        -0.33     10.00      4.85      4.47  1              
+ 51   19:12:58.000        -0.18     10.00     -4.57      4.47  1              
+ 51   19:13:14.000        -0.28     10.00      4.84      4.47  1              
+ 51   19:13:29.000        -0.29     10.00     -4.69      4.47  1              

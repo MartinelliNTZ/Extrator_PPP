@@ -1,0 +1,74 @@
+import re
+
+def clean_pdf_coord_line(line_text):
+    """Clean a coordinate line from PDF broken encoding."""
+    s = line_text
+    # Replace broken accent tokens
+    s = re.sub(r'/acute\.ts', "'", s)  # minute symbol
+    s = re.sub(r'/hungarumlaut\.ts', ' ', s)  # replace with space
+    
+    # Fix: remove first digit of seconds values (they have an extra leading digit)
+    # Pattern: after a degree+minutes+', the seconds have an extra leading digit
+    s = re.sub(r"(°\s*\d+)'\d(\d+,\d+)", r"\1'\2", s)
+    
+    # Fix: remove first digit of altitude (extra leading digit)
+    # After the lon seconds, the altitude has an extra leading digit
+    # Pattern: after a seconds value (d+,\d+), the next number has an extra digit
+    s = re.sub(r"(\d+,\d+)\s+\d(\d+,\d+)", r"\1 \2", s)
+    
+    # Fix: remove leading garbage digit before negative longitude degrees
+    s = re.sub(r'(\s)\d(-\d+°)', r'\1\2', s)
+    
+    # Fix: remove leading garbage digit before any number that follows a space after seconds
+    # More generic: any number that starts with an extra digit (3+ digits before comma for seconds, 4+ digits for altitude)
+    # Actually let me just handle the specific cases we know about
+    
+    return s
+
+def parse_lat_lon_alt(line_text):
+    """Parse coordinate line and return structured data."""
+    s = clean_pdf_coord_line(line_text)
+    
+    # Extract all 6 values: lat_d, lat_m, lat_s, lon_d, lon_m, lon_s, alt, utm_n, utm_e, mc
+    m = re.search(
+        r'(-?\d+)\s*[°]\s*(\d+)\x27\s*(\d+,\d+)\s+'
+        r'(-?\d+)\s*[°]\s*(\d+)\x27\s*(\d+,\d+)\s+'
+        r'([\d,\.]+)\s+([\d,\.]+)\s+([\d,\.]+)\s+(-?\d+)',
+        s
+    )
+    
+    if m:
+        lat = f"{m.group(1)}°{m.group(2)}'{m.group(3)}\""
+        lon = f"{m.group(4)}°{m.group(5)}'{m.group(6)}\""
+        alt = float(m.group(7).replace(',', '.'))
+        utm_n = float(m.group(8))
+        utm_e = float(m.group(9))
+        mc = int(m.group(10))
+        
+        return {
+            "latitude": lat,
+            "longitude": lon,
+            "altitude_geometrica_m": alt,
+            "utm_n_m": utm_n,
+            "utm_e_m": utm_e,
+            "mc": mc
+        }
+    return None
+
+# Test all coordinate lines from the PDFs
+test_cases = [
+    # BASERN158 - SIRGAS 2000.4
+    'Em 2000.4 (É a que deve ser usada) 4 -15° 33/acute.ts154,6311/hungarumlaut.ts1-52° 55/acute.ts107,2818/hungarumlaut.ts1551,91 8278236.854 294245.190 -51',
+    # BASERN158 - data levantamento
+    'Na data do levantamento 5 -15° 33/acute.ts154,6209/hungarumlaut.ts1-52° 55/acute.ts107,2845/hungarumlaut.ts1551,91 8278237.167 294245.106 -51',
+    # BASERN169 - SIRGAS 2000.4
+    'Em 2000.4 (É a que deve ser usada) 4 -15° 33/acute.ts151,8280/hungarumlaut.ts1-52° 58/acute.ts104,5503/hungarumlaut.ts1538,48 8278274.930 288962.136 -51',
+    # BASERN169 - data levantamento
+    'Na data do levantamento 5 -15° 33/acute.ts151,8178/hungarumlaut.ts1-52° 58/acute.ts104,5530/hungarumlaut.ts1538,48 8278275.243 288962.052 -51',
+]
+
+for tc in test_cases:
+    print(f'Input: {tc[:50]}...')
+    result = parse_lat_lon_alt(tc)
+    print(f'Result: {result}')
+    print()

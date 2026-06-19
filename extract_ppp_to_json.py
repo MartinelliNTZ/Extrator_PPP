@@ -373,6 +373,14 @@ def main():
         print("  ⚠ openpyxl não instalado. XLSX não foi gerado.")
         print("    Instale com: pip install openpyxl")
     
+    # Generate CSV with PROGRID column only (no header)
+    csv_path = os.path.join(base_dir, "relatorios_ppp_progrid.csv")
+    with open(csv_path, 'w', encoding='utf-8') as f:
+        for report in all_reports:
+            progrid = report.get("progrid", "")
+            f.write(progrid + "\n")
+    print(f"✅ CSV PROGRID gerado com sucesso: {csv_path}")
+    
     print(f"📊 Total de relatórios processados: {len(all_reports)}")
 
 

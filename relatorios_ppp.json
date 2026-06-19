@@ -35,7 +35,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 556.99,
       "arquivo": "BASERN158.obs.pdf",
-      "nome_limpo": "BASERN158"
+      "nome_limpo": "BASERN158",
+      "tempo_base_fim_inicio": "01:32:29",
+      "tempo_fim_ate_processado": "15:16:07"
     },
     {
       "processado_em": "2026/06/17 14:32:28",
@@ -71,7 +73,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 543.54,
       "arquivo": "BASERN169.obs.pdf",
-      "nome_limpo": "BASERN169"
+      "nome_limpo": "BASERN169",
+      "tempo_base_fim_inicio": "01:29:57",
+      "tempo_fim_ate_processado": "19:44:28"
     },
     {
       "processado_em": "2026/06/17 14:47:34",
@@ -107,7 +111,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 518.82,
       "arquivo": "BASERN179.obs.pdf",
-      "nome_limpo": "BASERN179"
+      "nome_limpo": "BASERN179",
+      "tempo_base_fim_inicio": "01:09:02",
+      "tempo_fim_ate_processado": "21:49:13"
     },
     {
       "processado_em": "2026/06/17 14:52:40",
@@ -143,7 +149,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 507.61,
       "arquivo": "BASERN186.obs.pdf",
-      "nome_limpo": "BASERN186"
+      "nome_limpo": "BASERN186",
+      "tempo_base_fim_inicio": "01:33:30",
+      "tempo_fim_ate_processado": "23:31:06"
     },
     {
       "processado_em": "2026/06/19 14:21:35",
@@ -179,7 +187,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 398.54,
       "arquivo": "RN103.obs.pdf",
-      "nome_limpo": "RN103"
+      "nome_limpo": "RN103",
+      "tempo_base_fim_inicio": "01:01:41",
+      "tempo_fim_ate_processado": "23:07:32"
     },
     {
       "processado_em": "2026/06/19 14:22:30",
@@ -215,7 +225,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 407.97,
       "arquivo": "RN108.obs.pdf",
-      "nome_limpo": "RN108"
+      "nome_limpo": "RN108",
+      "tempo_base_fim_inicio": "01:43:20",
+      "tempo_fim_ate_processado": "24:29:31"
     },
     {
       "processado_em": "2026/06/18 17:18:20",
@@ -251,7 +263,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 368.14,
       "arquivo": "RN118.obs.pdf",
-      "nome_limpo": "RN118"
+      "nome_limpo": "RN118",
+      "tempo_base_fim_inicio": "01:10:02",
+      "tempo_fim_ate_processado": "19:49:27"
     },
     {
       "processado_em": "2026/06/18 17:19:49",
@@ -287,7 +301,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 431.4,
       "arquivo": "RN128.obs.pdf",
-      "nome_limpo": "RN128"
+      "nome_limpo": "RN128",
+      "tempo_base_fim_inicio": "01:48:41",
+      "tempo_fim_ate_processado": "21:41:26"
     },
     {
       "processado_em": "2026/06/18 17:21:01",
@@ -323,7 +339,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 479.31,
       "arquivo": "RN139.obs.pdf",
-      "nome_limpo": "RN139"
+      "nome_limpo": "RN139",
+      "tempo_base_fim_inicio": "01:29:54",
+      "tempo_fim_ate_processado": "24:02:22"
     },
     {
       "processado_em": "2026/06/18 17:24:32",
@@ -359,7 +377,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 512.39,
       "arquivo": "RN149.obs.pdf",
-      "nome_limpo": "RN149"
+      "nome_limpo": "RN149",
+      "tempo_base_fim_inicio": "01:30:23",
+      "tempo_fim_ate_processado": "26:08:00"
     },
     {
       "processado_em": "2026/06/19 14:18:30",
@@ -395,7 +415,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 473.61,
       "arquivo": "RN86.obs.pdf",
-      "nome_limpo": "RN86"
+      "nome_limpo": "RN86",
+      "tempo_base_fim_inicio": "01:50:05",
+      "tempo_fim_ate_processado": "17:43:03"
     },
     {
       "processado_em": "2026/06/19 14:19:36",
@@ -431,7 +453,9 @@
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 349.48,
       "arquivo": "RN95.obs.pdf",
-      "nome_limpo": "RN95"
+      "nome_limpo": "RN95",
+      "tempo_base_fim_inicio": "02:13:33",
+      "tempo_fim_ate_processado": "20:04:20"
     }
   ]
 }

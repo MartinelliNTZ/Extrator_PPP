@@ -2,12 +2,40 @@ import os
 import json
 import sys
 import re
+from datetime import datetime
 try:
     from openpyxl import Workbook
     from openpyxl.styles import Font
     OPENPYXL_AVAILABLE = True
 except ImportError:
     OPENPYXL_AVAILABLE = False
+
+
+def parse_datetime_br(s):
+    """Parse a Brazilian datetime string like '2026/06/16 19:09:41,00' or '2026/06/17 11:58:17'."""
+    s = s.strip()
+    s = s.replace(',', '.')  # replace comma decimal separator with dot for fractional seconds
+    # Try with fractional seconds (%f expects 6 digits)
+    for fmt in ["%Y/%m/%d %H:%M:%S.%f", "%Y/%m/%d %H:%M:%S"]:
+        try:
+            return datetime.strptime(s, fmt)
+        except ValueError:
+            continue
+    raise ValueError(f"Cannot parse datetime: {s}")
+
+
+def format_timedelta(td):
+    """Format a timedelta as a string like '01:32:29' (HH:MM:SS)."""
+    total_seconds = int(td.total_seconds())
+    sign = ''
+    if total_seconds < 0:
+        sign = '-'
+        total_seconds = -total_seconds
+    hours = total_seconds // 3600
+    minutes = (total_seconds % 3600) // 60
+    seconds = total_seconds % 60
+    return f"{sign}{hours:02d}:{minutes:02d}:{seconds:02d}"
+
 
 def parse_obs_txt(filepath):
     """Parse a .obs.txt file into a structured dictionary."""
@@ -103,6 +131,7 @@ def parse_obs_txt(filepath):
     
     return data
 
+
 def clean_filename(filename):
     """Remove suffixes from filename to get the clean marco name.
     Removes: .obs.pdf, .obs.txt, .pdf, .obs, .O, .26O, .26o, 26O, 26o
@@ -127,6 +156,7 @@ def clean_filename(filename):
     
     return name
 
+
 def convert_lat_to_global(lat_str):
     """Convert latitude from '-15°33'54,6311"' to 'S15°33'54,6311"'"""
     if not lat_str:
@@ -135,6 +165,7 @@ def convert_lat_to_global(lat_str):
         return "S" + lat_str[1:]
     return "N" + lat_str
 
+
 def convert_lon_to_global(lon_str):
     """Convert longitude from '-52°55'07,2818"' to 'O52°55'07,2818"'"""
     if not lon_str:
@@ -142,6 +173,7 @@ def convert_lon_to_global(lon_str):
     if lon_str.startswith('-'):
         return "O" + lon_str[1:]
     return "L" + lon_str
+
 
 def find_all_txt_files(base_dir="."):
     """Find all .obs.txt files recursively in subdirectories."""
@@ -152,6 +184,7 @@ def find_all_txt_files(base_dir="."):
                 txt_files.append(os.path.join(root, f))
     return sorted(txt_files)
 
+
 def generate_xlsx(reports, output_path):
     """Generate an XLSX spreadsheet from the reports data."""
     wb = Workbook()
@@ -160,6 +193,7 @@ def generate_xlsx(reports, output_path):
     
     headers = [
         "Arquivo", "Marco", "Nome Limpo", "Processado em", "Início", "Fim",
+        "Tempo Base (Fim - Início)", "Tempo (Fim até Processado)",
         "Modo de Operação", "Modelo Antena", "Altura Antena (m)",
         "Intervalo (s)", "Frequência", "Observação", "Órbitas", "Datum",
         "Latitude", "Longitude", "Latitude (Global)", "Longitude (Global)",
@@ -187,6 +221,8 @@ def generate_xlsx(reports, output_path):
             report.get("processado_em", ""),
             report.get("inicio", ""),
             report.get("fim", ""),
+            report.get("tempo_base_fim_inicio", ""),
+            report.get("tempo_fim_ate_processado", ""),
             report.get("modo_operacao", ""),
             report.get("modelo_antena", ""),
             report.get("altura_antena_m", ""),
@@ -227,6 +263,7 @@ def generate_xlsx(reports, output_path):
     wb.save(output_path)
     print(f"✅ XLSX gerado com sucesso: {output_path}")
 
+
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     print(f"📁 Escaneando arquivos .obs.txt em: {base_dir}")
@@ -246,6 +283,19 @@ def main():
             arquivo_pdf = rel_name.replace('.txt', '.pdf')
             data["arquivo"] = arquivo_pdf
             data["nome_limpo"] = clean_filename(arquivo_pdf)
+            
+            # Calculate time differences
+            try:
+                dt_inicio = parse_datetime_br(data.get("inicio", ""))
+                dt_fim = parse_datetime_br(data.get("fim", ""))
+                dt_processado = parse_datetime_br(data.get("processado_em", ""))
+                
+                data["tempo_base_fim_inicio"] = format_timedelta(dt_fim - dt_inicio)
+                data["tempo_fim_ate_processado"] = format_timedelta(dt_processado - dt_fim)
+            except Exception as e:
+                print(f"  ⚠ Aviso: Não foi possível calcular tempos para {rel_name}: {e}")
+                data["tempo_base_fim_inicio"] = ""
+                data["tempo_fim_ate_processado"] = ""
             
             # Add Global format coordinates
             coord = data.get("coordenadas", {})
@@ -278,6 +328,7 @@ def main():
         print("    Instale com: pip install openpyxl")
     
     print(f"📊 Total de relatórios processados: {len(all_reports)}")
+
 
 if __name__ == "__main__":
     main()

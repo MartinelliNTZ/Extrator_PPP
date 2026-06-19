@@ -32,7 +32,8 @@
       "fator_conversao_altimetrico_m": -5.08,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 556.99,
-      "arquivo": "BASERN158.obs.pdf"
+      "arquivo": "BASERN158.obs.pdf",
+      "nome_limpo": "BASERN158"
     },
     {
       "processado_em": "2026/06/17 14:32:28",
@@ -65,7 +66,8 @@
       "fator_conversao_altimetrico_m": -5.06,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 543.54,
-      "arquivo": "BASERN169.obs.pdf"
+      "arquivo": "BASERN169.obs.pdf",
+      "nome_limpo": "BASERN169"
     },
     {
       "processado_em": "2026/06/17 14:47:34",
@@ -98,7 +100,8 @@
       "fator_conversao_altimetrico_m": -5.09,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 518.82,
-      "arquivo": "BASERN179.obs.pdf"
+      "arquivo": "BASERN179.obs.pdf",
+      "nome_limpo": "BASERN179"
     },
     {
       "processado_em": "2026/06/17 14:52:40",
@@ -131,7 +134,8 @@
       "fator_conversao_altimetrico_m": -5.11,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 507.61,
-      "arquivo": "BASERN186.obs.pdf"
+      "arquivo": "BASERN186.obs.pdf",
+      "nome_limpo": "BASERN186"
     },
     {
       "processado_em": "2026/06/19 14:21:35",
@@ -164,7 +168,8 @@
       "fator_conversao_altimetrico_m": -5.11,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 398.54,
-      "arquivo": "RN103.obs.pdf"
+      "arquivo": "RN103.obs.pdf",
+      "nome_limpo": "RN103"
     },
     {
       "processado_em": "2026/06/19 14:22:30",
@@ -197,7 +202,8 @@
       "fator_conversao_altimetrico_m": -5.1,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 407.97,
-      "arquivo": "RN108.obs.pdf"
+      "arquivo": "RN108.obs.pdf",
+      "nome_limpo": "RN108"
     },
     {
       "processado_em": "2026/06/18 17:18:20",
@@ -230,7 +236,8 @@
       "fator_conversao_altimetrico_m": -5.08,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 368.14,
-      "arquivo": "RN118.obs.pdf"
+      "arquivo": "RN118.obs.pdf",
+      "nome_limpo": "RN118"
     },
     {
       "processado_em": "2026/06/18 17:19:49",
@@ -263,7 +270,8 @@
       "fator_conversao_altimetrico_m": -5.07,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 431.4,
-      "arquivo": "RN128.obs.pdf"
+      "arquivo": "RN128.obs.pdf",
+      "nome_limpo": "RN128"
     },
     {
       "processado_em": "2026/06/18 17:21:01",
@@ -296,7 +304,8 @@
       "fator_conversao_altimetrico_m": -5.09,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 479.31,
-      "arquivo": "RN139.obs.pdf"
+      "arquivo": "RN139.obs.pdf",
+      "nome_limpo": "RN139"
     },
     {
       "processado_em": "2026/06/18 17:24:32",
@@ -329,7 +338,8 @@
       "fator_conversao_altimetrico_m": -5.12,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 512.39,
-      "arquivo": "RN149.obs.pdf"
+      "arquivo": "RN149.obs.pdf",
+      "nome_limpo": "RN149"
     },
     {
       "processado_em": "2026/06/19 14:18:30",
@@ -362,7 +372,8 @@
       "fator_conversao_altimetrico_m": -5.08,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 473.61,
-      "arquivo": "RN86.obs.pdf"
+      "arquivo": "RN86.obs.pdf",
+      "nome_limpo": "RN86"
     },
     {
       "processado_em": "2026/06/19 14:19:36",
@@ -395,7 +406,8 @@
       "fator_conversao_altimetrico_m": -5.1,
       "incerteza_altimetrica_m": 0.09,
       "altitude_normal_m": 349.48,
-      "arquivo": "RN95.obs.pdf"
+      "arquivo": "RN95.obs.pdf",
+      "nome_limpo": "RN95"
     }
   ]
 }

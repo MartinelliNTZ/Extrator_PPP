@@ -1,6 +1,7 @@
 import os
 import json
 import sys
+import re
 try:
     from openpyxl import Workbook
     from openpyxl.styles import Font
@@ -56,18 +57,18 @@ def parse_obs_txt(filepath):
             data["datum"] = value
         elif key == 'LAT':
             data["coordenadas"] = data.get("coordenadas", {})
-            parts = value.replace('-', '').split()
-            if len(parts) == 3:
+            p = value.replace('-', '').split()
+            if len(p) == 3:
                 sign = '-' if value.startswith('-') else ''
-                data["coordenadas"]["latitude"] = f"{sign}{parts[0]}°{parts[1]}'{parts[2]}\""
+                data["coordenadas"]["latitude"] = f"{sign}{p[0]}°{p[1]}'{p[2]}\""
             else:
                 data["coordenadas"]["latitude"] = value
         elif key == 'LON':
             data["coordenadas"] = data.get("coordenadas", {})
-            parts = value.replace('-', '').split()
-            if len(parts) == 3:
+            p = value.replace('-', '').split()
+            if len(p) == 3:
                 sign = '-' if value.startswith('-') else ''
-                data["coordenadas"]["longitude"] = f"{sign}{parts[0]}°{parts[1]}'{parts[2]}\""
+                data["coordenadas"]["longitude"] = f"{sign}{p[0]}°{p[1]}'{p[2]}\""
             else:
                 data["coordenadas"]["longitude"] = value
         elif key == 'HGEO':
@@ -102,6 +103,33 @@ def parse_obs_txt(filepath):
     
     return data
 
+def clean_filename(filename):
+    """Remove suffixes from filename to get the clean marco name.
+    Removes: .obs.pdf, .obs.txt, .pdf, .obs, .O, .26O, .26o, 26O, 26o
+    """
+    name = filename
+    
+    # Remove known extensions (case insensitive)
+    if name.lower().endswith('.obs.pdf'):
+        name = name[:-8]
+    elif name.lower().endswith('.obs.txt'):
+        name = name[:-8]
+    elif name.lower().endswith('.obs'):
+        name = name[:-4]
+    elif name.lower().endswith('.pdf'):
+        name = name[:-4]
+    elif name.lower().endswith('.txt'):
+        name = name[:-4]
+    
+    # Remove .O or .o suffix
+    if name.lower().endswith('.o'):
+        name = name[:-2]
+    
+    # Remove 26O or 26o suffix (at the very end)
+    name = re.sub(r'26[Oo]$', '', name)
+    
+    return name
+
 def find_all_txt_files(base_dir="."):
     """Find all .obs.txt files recursively in subdirectories."""
     txt_files = []
@@ -118,7 +146,7 @@ def generate_xlsx(reports, output_path):
     ws.title = "Relatórios PPP"
     
     headers = [
-        "Arquivo", "Marco", "Processado em", "Início", "Fim",
+        "Arquivo", "Marco", "Nome Limpo", "Processado em", "Início", "Fim",
         "Modo de Operação", "Modelo Antena", "Altura Antena (m)",
         "Intervalo (s)", "Frequência", "Observação", "Órbitas", "Datum",
         "Latitude", "Longitude", "Altitude Geométrica (m)",
@@ -141,6 +169,7 @@ def generate_xlsx(reports, output_path):
         row = [
             report.get("arquivo", ""),
             report.get("marco", ""),
+            report.get("nome_limpo", ""),
             report.get("processado_em", ""),
             report.get("inicio", ""),
             report.get("fim", ""),
@@ -198,7 +227,9 @@ def main():
         
         try:
             data = parse_obs_txt(filepath)
-            data["arquivo"] = rel_name.replace('.txt', '.pdf')
+            arquivo_pdf = rel_name.replace('.txt', '.pdf')
+            data["arquivo"] = arquivo_pdf
+            data["nome_limpo"] = clean_filename(arquivo_pdf)
             all_reports.append(data)
         except Exception as e:
             print(f"  [ERRO] Falha ao processar {rel_name}: {e}", file=sys.stderr)

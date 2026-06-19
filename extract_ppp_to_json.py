@@ -175,6 +175,41 @@ def convert_lon_to_global(lon_str):
     return "L" + lon_str
 
 
+def parse_coord_to_progrid(lat_global, lon_global):
+    """Convert global coordinates to PROGRID format.
+    
+    Example:
+      lat_global = "S15°33'54,6311\"", lon_global = "O52°55'07,2818\""
+      returns "-15;33;54,6311;-52;55;07,2818"
+    """
+    def parse_part(coord_str):
+        """Parse a coordinate like 'S15°33'54,6311"' into signed components."""
+        if not coord_str:
+            return "", "", ""
+        # Determine sign
+        sign = ""
+        if coord_str.startswith("S") or coord_str.startswith("O"):
+            sign = "-"
+        # Remove prefix sign letter
+        rest = coord_str[1:]  # remove S/N/O/L
+        # Split by ° ' "
+        rest = rest.replace('"', '')
+        parts = rest.split("°")
+        if len(parts) != 2:
+            return "", "", ""
+        degrees = parts[0]
+        rest2 = parts[1].split("'")
+        if len(rest2) != 2:
+            return "", "", ""
+        minutes = rest2[0]
+        seconds = rest2[1]
+        return f"{sign}{degrees}", minutes, seconds
+    
+    lat_deg, lat_min, lat_sec = parse_part(lat_global)
+    lon_deg, lon_min, lon_sec = parse_part(lon_global)
+    return f"{lat_deg};{lat_min};{lat_sec};{lon_deg};{lon_min};{lon_sec}"
+
+
 def find_all_txt_files(base_dir="."):
     """Find all .obs.txt files recursively in subdirectories."""
     txt_files = []
@@ -201,7 +236,8 @@ def generate_xlsx(reports, output_path):
         "UTM N (m)", "UTM E (m)", "MC",
         "Sigma Lat (m)", "Sigma Lon (m)", "Sigma Alt (m)",
         "Modelo Geoidal", "Fator Conversão (m)", "Incerteza (m)",
-        "Altitude Normal (m)"
+        "Altitude Normal (m)",
+        "PROGRID"
     ]
     
     ws.append(headers)
@@ -245,7 +281,8 @@ def generate_xlsx(reports, output_path):
             report.get("modelo_geoidal", ""),
             report.get("fator_conversao_altimetrico_m", ""),
             report.get("incerteza_altimetrica_m", ""),
-            report.get("altitude_normal_m", "")
+            report.get("altitude_normal_m", ""),
+            report.get("progrid", "")
         ]
         ws.append(row)
     
@@ -302,6 +339,15 @@ def main():
             if coord:
                 coord["latitude_global"] = convert_lat_to_global(coord.get("latitude", ""))
                 coord["longitude_global"] = convert_lon_to_global(coord.get("longitude", ""))
+            
+            # Generate PROGRID field (nome_limpo;lat_deg;lat_min;lat_sec;lon_deg;lon_min;lon_sec)
+            try:
+                lat_global = coord.get("latitude_global", "") if coord else ""
+                lon_global = coord.get("longitude_global", "") if coord else ""
+                coord_progrid = parse_coord_to_progrid(lat_global, lon_global)
+                data["progrid"] = f"{data.get('nome_limpo', '')};{coord_progrid}"
+            except Exception:
+                data["progrid"] = ""
             
             all_reports.append(data)
         except Exception as e:

@@ -37,7 +37,8 @@
       "arquivo": "BASERN158.obs.pdf",
       "nome_limpo": "BASERN158",
       "tempo_base_fim_inicio": "01:32:29",
-      "tempo_fim_ate_processado": "15:16:07"
+      "tempo_fim_ate_processado": "15:16:07",
+      "progrid": "BASERN158;-15;33;54,6311;-52;55;07,2818"
     },
     {
       "processado_em": "2026/06/17 14:32:28",
@@ -75,7 +76,8 @@
       "arquivo": "BASERN169.obs.pdf",
       "nome_limpo": "BASERN169",
       "tempo_base_fim_inicio": "01:29:57",
-      "tempo_fim_ate_processado": "19:44:28"
+      "tempo_fim_ate_processado": "19:44:28",
+      "progrid": "BASERN169;-15;33;51,8280;-52;58;04,5503"
     },
     {
       "processado_em": "2026/06/17 14:47:34",
@@ -113,7 +115,8 @@
       "arquivo": "BASERN179.obs.pdf",
       "nome_limpo": "BASERN179",
       "tempo_base_fim_inicio": "01:09:02",
-      "tempo_fim_ate_processado": "21:49:13"
+      "tempo_fim_ate_processado": "21:49:13",
+      "progrid": "BASERN179;-15;34;19,1440;-53;00;52,1400"
     },
     {
       "processado_em": "2026/06/17 14:52:40",
@@ -151,7 +154,8 @@
       "arquivo": "BASERN186.obs.pdf",
       "nome_limpo": "BASERN186",
       "tempo_base_fim_inicio": "01:33:30",
-      "tempo_fim_ate_processado": "23:31:06"
+      "tempo_fim_ate_processado": "23:31:06",
+      "progrid": "BASERN186;-15;35;12,5859;-53;02;32,1284"
     },
     {
       "processado_em": "2026/06/19 14:21:35",
@@ -189,7 +193,8 @@
       "arquivo": "RN103.obs.pdf",
       "nome_limpo": "RN103",
       "tempo_base_fim_inicio": "01:01:41",
-      "tempo_fim_ate_processado": "23:07:32"
+      "tempo_fim_ate_processado": "23:07:32",
+      "progrid": "RN103;-15;42;10,0795;-52;47;00,0937"
     },
     {
       "processado_em": "2026/06/19 14:22:30",
@@ -227,7 +232,8 @@
       "arquivo": "RN108.obs.pdf",
       "nome_limpo": "RN108",
       "tempo_base_fim_inicio": "01:43:20",
-      "tempo_fim_ate_processado": "24:29:31"
+      "tempo_fim_ate_processado": "24:29:31",
+      "progrid": "RN108;-15;41;32,5231;-52;48;08,2244"
     },
     {
       "processado_em": "2026/06/18 17:18:20",
@@ -265,7 +271,8 @@
       "arquivo": "RN118.obs.pdf",
       "nome_limpo": "RN118",
       "tempo_base_fim_inicio": "01:10:02",
-      "tempo_fim_ate_processado": "19:49:27"
+      "tempo_fim_ate_processado": "19:49:27",
+      "progrid": "RN118;-15;39;56,6011;-52;48;01,3483"
     },
     {
       "processado_em": "2026/06/18 17:19:49",
@@ -303,7 +310,8 @@
       "arquivo": "RN128.obs.pdf",
       "nome_limpo": "RN128",
       "tempo_base_fim_inicio": "01:48:41",
-      "tempo_fim_ate_processado": "21:41:26"
+      "tempo_fim_ate_processado": "21:41:26",
+      "progrid": "RN128;-15;37;37,1818;-52;49;11,0787"
     },
     {
       "processado_em": "2026/06/18 17:21:01",
@@ -341,7 +349,8 @@
       "arquivo": "RN139.obs.pdf",
       "nome_limpo": "RN139",
       "tempo_base_fim_inicio": "01:29:54",
-      "tempo_fim_ate_processado": "24:02:22"
+      "tempo_fim_ate_processado": "24:02:22",
+      "progrid": "RN139;-15;36;47,3606;-52;51;53,8652"
     },
     {
       "processado_em": "2026/06/18 17:24:32",
@@ -379,7 +388,8 @@
       "arquivo": "RN149.obs.pdf",
       "nome_limpo": "RN149",
       "tempo_base_fim_inicio": "01:30:23",
-      "tempo_fim_ate_processado": "26:08:00"
+      "tempo_fim_ate_processado": "26:08:00",
+      "progrid": "RN149;-15;34;20,0255;-52;52;47,0412"
     },
     {
       "processado_em": "2026/06/19 14:18:30",
@@ -417,7 +427,8 @@
       "arquivo": "RN86.obs.pdf",
       "nome_limpo": "RN86",
       "tempo_base_fim_inicio": "01:50:05",
-      "tempo_fim_ate_processado": "17:43:03"
+      "tempo_fim_ate_processado": "17:43:03",
+      "progrid": "RN86;-15;41;33,6197;-52;41;34,3716"
     },
     {
       "processado_em": "2026/06/19 14:19:36",
@@ -455,7 +466,8 @@
       "arquivo": "RN95.obs.pdf",
       "nome_limpo": "RN95",
       "tempo_base_fim_inicio": "02:13:33",
-      "tempo_fim_ate_processado": "20:04:20"
+      "tempo_fim_ate_processado": "20:04:20",
+      "progrid": "RN95;-15;42;20,2094;-52;43;45,2877"
     }
   ]
 }

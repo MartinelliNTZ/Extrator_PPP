@@ -21,7 +21,9 @@
         "altitude_geometrica_m": 551.91,
         "utm_n_m": 8278236.854,
         "utm_e_m": 294245.19,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°33'54,6311\"",
+        "longitude_global": "O52°55'07,2818\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.005,
@@ -55,7 +57,9 @@
         "altitude_geometrica_m": 538.48,
         "utm_n_m": 8278274.93,
         "utm_e_m": 288962.136,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°33'51,8280\"",
+        "longitude_global": "O52°58'04,5503\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.008,
@@ -89,7 +93,9 @@
         "altitude_geometrica_m": 513.73,
         "utm_n_m": 8277388.61,
         "utm_e_m": 283976.07,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°34'19,1440\"",
+        "longitude_global": "O53°00'52,1400\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.005,
@@ -123,7 +129,9 @@
         "altitude_geometrica_m": 502.5,
         "utm_n_m": 8275717.379,
         "utm_e_m": 281012.309,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°35'12,5859\"",
+        "longitude_global": "O53°02'32,1284\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.004,
@@ -157,7 +165,9 @@
         "altitude_geometrica_m": 393.43,
         "utm_n_m": 8263133.646,
         "utm_e_m": 308889.576,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°42'10,0795\"",
+        "longitude_global": "O52°47'00,0937\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.006,
@@ -191,7 +201,9 @@
         "altitude_geometrica_m": 402.87,
         "utm_n_m": 8264270.886,
         "utm_e_m": 306851.092,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°41'32,5231\"",
+        "longitude_global": "O52°48'08,2244\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.002,
@@ -225,7 +237,9 @@
         "altitude_geometrica_m": 363.06,
         "utm_n_m": 8267221.113,
         "utm_e_m": 307030.799,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°39'56,6011\"",
+        "longitude_global": "O52°48'01,3483\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.009,
@@ -259,7 +273,9 @@
         "altitude_geometrica_m": 426.33,
         "utm_n_m": 8271488.941,
         "utm_e_m": 304917.396,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°37'37,1818\"",
+        "longitude_global": "O52°49'11,0787\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.009,
@@ -293,7 +309,9 @@
         "altitude_geometrica_m": 474.22,
         "utm_n_m": 8272978.388,
         "utm_e_m": 300054.943,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°36'47,3606\"",
+        "longitude_global": "O52°51'53,8652\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.004,
@@ -327,7 +345,9 @@
         "altitude_geometrica_m": 507.27,
         "utm_n_m": 8277493.432,
         "utm_e_m": 298430.872,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°34'20,0255\"",
+        "longitude_global": "O52°52'47,0412\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.003,
@@ -361,7 +381,9 @@
         "altitude_geometrica_m": 468.53,
         "utm_n_m": 8264333.96,
         "utm_e_m": 318579.051,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°41'33,6197\"",
+        "longitude_global": "O52°41'34,3716\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.012,
@@ -395,7 +417,9 @@
         "altitude_geometrica_m": 344.38,
         "utm_n_m": 8262870.417,
         "utm_e_m": 314692.553,
-        "mc": -51
+        "mc": -51,
+        "latitude_global": "S15°42'20,2094\"",
+        "longitude_global": "O52°43'45,2877\""
       },
       "sigma_95p": {
         "planimetrico_lat_m": 0.002,

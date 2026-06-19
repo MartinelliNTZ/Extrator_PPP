@@ -109,7 +109,6 @@ def clean_filename(filename):
     """
     name = filename
     
-    # Remove known extensions (case insensitive)
     if name.lower().endswith('.obs.pdf'):
         name = name[:-8]
     elif name.lower().endswith('.obs.txt'):
@@ -121,14 +120,28 @@ def clean_filename(filename):
     elif name.lower().endswith('.txt'):
         name = name[:-4]
     
-    # Remove .O or .o suffix
     if name.lower().endswith('.o'):
         name = name[:-2]
     
-    # Remove 26O or 26o suffix (at the very end)
     name = re.sub(r'26[Oo]$', '', name)
     
     return name
+
+def convert_lat_to_global(lat_str):
+    """Convert latitude from '-15°33'54,6311"' to 'S15°33'54,6311"'"""
+    if not lat_str:
+        return ""
+    if lat_str.startswith('-'):
+        return "S" + lat_str[1:]
+    return "N" + lat_str
+
+def convert_lon_to_global(lon_str):
+    """Convert longitude from '-52°55'07,2818"' to 'O52°55'07,2818"'"""
+    if not lon_str:
+        return ""
+    if lon_str.startswith('-'):
+        return "O" + lon_str[1:]
+    return "L" + lon_str
 
 def find_all_txt_files(base_dir="."):
     """Find all .obs.txt files recursively in subdirectories."""
@@ -149,7 +162,8 @@ def generate_xlsx(reports, output_path):
         "Arquivo", "Marco", "Nome Limpo", "Processado em", "Início", "Fim",
         "Modo de Operação", "Modelo Antena", "Altura Antena (m)",
         "Intervalo (s)", "Frequência", "Observação", "Órbitas", "Datum",
-        "Latitude", "Longitude", "Altitude Geométrica (m)",
+        "Latitude", "Longitude", "Latitude (Global)", "Longitude (Global)",
+        "Altitude Geométrica (m)",
         "UTM N (m)", "UTM E (m)", "MC",
         "Sigma Lat (m)", "Sigma Lon (m)", "Sigma Alt (m)",
         "Modelo Geoidal", "Fator Conversão (m)", "Incerteza (m)",
@@ -183,6 +197,8 @@ def generate_xlsx(reports, output_path):
             report.get("datum", ""),
             coord.get("latitude", ""),
             coord.get("longitude", ""),
+            coord.get("latitude_global", ""),
+            coord.get("longitude_global", ""),
             coord.get("altitude_geometrica_m", ""),
             coord.get("utm_n_m", ""),
             coord.get("utm_e_m", ""),
@@ -206,7 +222,7 @@ def generate_xlsx(reports, output_path):
                     max_length = max(max_length, len(str(cell.value)))
             except:
                 pass
-        ws.column_dimensions[col_letter].width = min(max_length + 2, 40)
+        ws.column_dimensions[col_letter].width = min(max_length + 2, 45)
     
     wb.save(output_path)
     print(f"✅ XLSX gerado com sucesso: {output_path}")
@@ -230,6 +246,13 @@ def main():
             arquivo_pdf = rel_name.replace('.txt', '.pdf')
             data["arquivo"] = arquivo_pdf
             data["nome_limpo"] = clean_filename(arquivo_pdf)
+            
+            # Add Global format coordinates
+            coord = data.get("coordenadas", {})
+            if coord:
+                coord["latitude_global"] = convert_lat_to_global(coord.get("latitude", ""))
+                coord["longitude_global"] = convert_lon_to_global(coord.get("longitude", ""))
+            
             all_reports.append(data)
         except Exception as e:
             print(f"  [ERRO] Falha ao processar {rel_name}: {e}", file=sys.stderr)
